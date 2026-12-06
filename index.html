@@ -1987,14 +1987,14 @@ var JA = (function () {
       var raw = localStorage.getItem(state.key);
       if (!raw) return null;
       var obj = JSON.parse(raw);
-      if (!obj || obj.v !== 2) return null;
+      if (!obj || obj.v !== 3) return null;
       return obj;
     } catch (e) { return null; }
   }
   function writeCache() {
     try {
       var obj = {
-        v: 2, card: state.card, free: state.free, ch1: state.ch1, rest: state.rest
+        v: 3, card: state.card, free: state.free, ch1: state.ch1, rest: state.rest
       };
       localStorage.setItem(state.key, JSON.stringify(obj));
     } catch (e) { }
@@ -2008,7 +2008,18 @@ var JA = (function () {
     renderFree(state.free);
     renderChapters(state.ch1, state.rest);
     setStep(3, true);
-    if (state.ch1 && !state.rest) startRest();
+    if (!state.ch1) { fetchPreview(); }
+    else if (!state.rest) { startRest(); }
+  }
+
+  function fetchPreview() {
+    return api('/api/chapters', payload({ mode: 'preview' }))
+      .then(function (d) {
+        state.ch1 = d.chapters[0];
+        renderChapters(state.ch1, state.rest); writeCache();
+        setStep(3, true);
+        startRest();
+      }).catch(function (e) { ch1Fail(e); });
   }
 
   /* ---------------- 요청 ---------------- */
@@ -2051,13 +2062,7 @@ var JA = (function () {
         renderFree(state.free); writeCache();
       }).catch(function (e) { freeFail(e); });
 
-    var chP = api('/api/chapters', payload({ mode: 'preview' }))
-      .then(function (d) {
-        state.ch1 = d.chapters[0];
-        renderChapters(state.ch1, null); writeCache();
-        setStep(3, true);
-        startRest();
-      }).catch(function (e) { ch1Fail(e); });
+    var chP = fetchPreview();
 
     Promise.all([cardP, freeP, chP]).then(function () { state.busy = false; });
   }
