@@ -341,6 +341,37 @@ table.chart td.rowlab{font-size:9px;color:var(--muted-2);letter-spacing:.04em;ba
   .pc-title{font-size:28px}
 }
 
+
+/* ---------- 입력 폼은 검정 위의 크림 카드 (사용자 목업) ---------- */
+#birthForm{
+  background:linear-gradient(180deg,#F7F2E8,#EFE8DA);
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 26px 60px -28px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.7);
+}
+#birthForm .field{border-bottom:1px solid rgba(20,17,10,.10)}
+#birthForm .field > label,#birthForm .field .lab{color:#7C7466}
+#birthForm .field .opt{color:#A29A8B}
+#birthForm input[type=text],#birthForm select{color:#161410}
+#birthForm input[type=text]::placeholder{color:#A9A193}
+#birthForm select{color:#161410}
+#birthForm select option{background:#FFFDF8;color:#161410}
+#birthForm .big-input{color:#161410}
+#birthForm .date-echo,#birthForm .hint{color:#8B8071}
+#birthForm .hint b{color:#8A6520}
+#birthForm .seg button,#birthForm .ampm button{
+  border:1px solid rgba(20,17,10,.14);background:#FFFDF8;color:#3B362E;
+}
+#birthForm .seg button[aria-pressed=true],#birthForm .ampm button[aria-pressed=true]{
+  border-color:#B8913F;background:#F7E9C9;color:#7E5B14;font-weight:700;
+}
+#birthForm .time-row input{border-bottom:1px solid rgba(20,17,10,.18);color:#161410}
+#birthForm .colon{color:#9A9184}
+#birthForm .check{color:#6F695E}
+#birthForm .check .box{border-color:rgba(20,17,10,.25);background:#FFFDF8}
+#birthForm .check input:checked + .box{border-color:#B8913F;background:#F7E9C9}
+#birthForm .check input:checked + .box::after{background:#B8913F}
+#birthForm .chev{color:#8B8071}
+
 </style>
 <!-- GA4 · 직업해답 (사주해답과 같은 속성, 이벤트만 job_answer 로 구분) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TKLH3K0HRH"></script>
