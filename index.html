@@ -1602,6 +1602,11 @@ var JA = (function () {
   function $(id) { return document.getElementById(id); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function josa(word, withB, withoutB) {
+    var c = String(word).charCodeAt(String(word).length - 1);
+    if (c >= 0xAC00 && c <= 0xD7A3) return word + (((c - 0xAC00) % 28 !== 0) ? withB : withoutB);
+    return word + withoutB;
+  }
   function esc(t) {
     return String(t == null ? '' : t)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -1849,10 +1854,10 @@ var JA = (function () {
     });
     $('btnStart').addEventListener('click', start);
     $('btnDemo').addEventListener('click', function () {
-      $('fName').value = '이지혜';
-      $('fBirth').value = '1997.01.18';
-      $('fH').value = '09'; $('fMi').value = '45';
-      $('fCareer').value = '5년차 금융권 전략기획 대리 이직 준비 중';
+      $('fName').value = '홍길동';
+      $('fBirth').value = '1995.03.12';
+      $('fH').value = '10'; $('fMi').value = '20';
+      $('fCareer').value = '7년차 IT 기업 서비스 기획, 이직 고민 중';
       $('careerCount').textContent = String($('fCareer').value.length);
       state.gender = 'F'; state.cal = 'S'; state.ampm = 'AM'; state.noTime = false;
       $$('#segGender button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-v') === 'F')); });
@@ -2118,8 +2123,8 @@ var JA = (function () {
       if (new Date().getFullYear() >= dw.yearFrom && new Date().getFullYear() <= dw.yearTo) dn = dw;
     }
     var items = [
-      '일간 ' + dm.gan + dm.ko + ' · ' + (ch.monthBranchKo || '') + '월 ' + (ch.season && ch.season.ko ? ch.season.ko : '') + ' — ' + EL_WORD[dm.el] + ', ' + dm.el + '의 사주',
-      '오행 ' + elTxt + (el.missing && el.missing.length ? ' — ' + el.missing.join('·') + '이(가) 비어 있음' : ''),
+      '일간 ' + dm.ko + dm.el + '(' + dm.gan + '·' + dm.el + ') · ' + (ch.monthBranchKo || '') + '월 ' + (ch.season && ch.season.ko ? ch.season.ko : '') + ' — ' + EL_WORD[dm.el] + '의 사주',
+      '오행 ' + elTxt + (el.missing && el.missing.length ? ' — ' + el.missing.map(function (n) { return josa(n, '이', '가'); }).join('·') + ' 비어 있음' : ''),
       '십성 ' + ['비겁', '식상', '재성', '관성', '인성'].map(function (n) { return n + ' ' + (sc[n] || 0); }).join(' · '),
       rel.length ? '관계 ' + rel.slice(0, 4).join(', ') : '관계 원국 안에 합·충 없음',
       dn ? '지금 대운 ' + dn.ganji + '(' + dn.ganSipsin + '·' + dn.unsung + ') ' + dn.ageFrom + '~' + dn.ageTo + '세' : ''
