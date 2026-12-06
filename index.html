@@ -372,6 +372,9 @@ table.chart td.rowlab{font-size:9px;color:var(--muted-2);letter-spacing:.04em;ba
 #birthForm .check input:checked + .box::after{background:#B8913F}
 #birthForm .chev{color:#8B8071}
 
+/* 하단 CTA 가 본문을 가리지 않게 */
+body.cta-on #screen-result{padding-bottom:150px}
+
 </style>
 <!-- GA4 · 직업해답 (사주해답과 같은 속성, 이벤트만 job_answer 로 구분) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TKLH3K0HRH"></script>
@@ -2018,14 +2021,14 @@ var JA = (function () {
       var raw = localStorage.getItem(state.key);
       if (!raw) return null;
       var obj = JSON.parse(raw);
-      if (!obj || obj.v !== 8) return null;
+      if (!obj || obj.v !== 9) return null;
       return obj;
     } catch (e) { return null; }
   }
   function writeCache() {
     try {
       var obj = {
-        v: 8, card: state.card, free: state.free, ch1: state.ch1, rest: state.rest
+        v: 9, card: state.card, free: state.free, ch1: state.ch1, rest: state.rest
       };
       localStorage.setItem(state.key, JSON.stringify(obj));
     } catch (e) { }
@@ -2713,6 +2716,7 @@ var JA = (function () {
           show = d < window.innerHeight * 0.7;
         }
         $('cta').classList.toggle('show', !!show);
+        document.body.classList.toggle('cta-on', !!show);
       });
     }
     window.addEventListener('scroll', upd, { passive: true });
