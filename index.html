@@ -2225,6 +2225,20 @@ var JA = (function () {
     }
     return { teaser: '<p>' + esc(first) + '</p>', rest: rest };
   }
+  function ch1Fail(e) {
+    renderChapters(null, null);
+    var a = $('chapterList').querySelector('article');
+    if (!a) return;
+    a.querySelector('.ch-body').innerHTML = '<p style="color:#C08878">' + esc((e && e.message) || '1장을 불러오지 못했습니다') + '</p>'
+      + '<p><button class="linkish" id="btnCh1Retry">1장 다시 쓰기</button></p>';
+    $('btnCh1Retry').addEventListener('click', function () {
+      renderChapters(null, null);
+      api('/api/chapters', payload({ mode: 'preview' })).then(function (d) {
+        state.ch1 = d.chapters[0]; renderChapters(state.ch1, state.rest); writeCache(); startRest();
+      }).catch(ch1Fail);
+    });
+  }
+
   function renderChapters(ch1, rest) {
     var box = $('chapterList');
     var a = state.arch;
