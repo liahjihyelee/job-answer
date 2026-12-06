@@ -1987,14 +1987,14 @@ var JA = (function () {
       var raw = localStorage.getItem(state.key);
       if (!raw) return null;
       var obj = JSON.parse(raw);
-      if (!obj || obj.v !== 3) return null;
+      if (!obj || obj.v !== 4) return null;
       return obj;
     } catch (e) { return null; }
   }
   function writeCache() {
     try {
       var obj = {
-        v: 3, card: state.card, free: state.free, ch1: state.ch1, rest: state.rest
+        v: 4, card: state.card, free: state.free, ch1: state.ch1, rest: state.rest
       };
       localStorage.setItem(state.key, JSON.stringify(obj));
     } catch (e) { }
@@ -2229,6 +2229,22 @@ var JA = (function () {
       first = (dot > 80 ? cut.slice(0, dot + 1) : cut) + ' …';
     }
     return { teaser: '<p>' + esc(first) + '</p>', rest: rest };
+  }
+  function chapterHtml(c, locked) {
+    var t = chapterTeaser(c.body, locked);
+    var html = '<article class="chapter ' + (locked ? 'locked' : 'open') + '" data-no="' + c.no + '">';
+    html += '<span class="ch-kicker">' + esc(c.kicker) + '</span>';
+    html += '<h3 class="ch-title">' + esc(c.title) + '</h3>';
+    html += '<p class="ch-sub">' + esc(c.sub) + '</p>';
+    html += '<div class="ch-body">' + t.teaser;
+    if (locked) {
+      html += '<div class="ch-blur">' + t.rest + '</div>';
+      html += '<button class="lock-btn" data-unlock="1"><span class="lk">🔒</span><span>1,900원 결제 후 전체 보기</span></button>';
+    } else {
+      html += t.rest;
+    }
+    html += '</div></article>';
+    return html;
   }
   function ch1Fail(e) {
     renderChapters(null, null);
