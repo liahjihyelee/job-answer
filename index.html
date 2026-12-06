@@ -93,7 +93,7 @@ body{
 .field{padding:15px 0;border-bottom:1px solid var(--line-2)}
 .field:last-child{border-bottom:0}
 .field > label,.field .lab{
-  display:block;font-size:11.5px;letter-spacing:.12em;color:var(--muted);
+  display:block;font-size:11.5px;letter-spacing:.12em;color:#A7A29A;
   margin-bottom:9px;font-weight:600;
 }
 .field .opt{color:var(--muted-2);letter-spacing:0;font-weight:400;margin-left:5px}
@@ -186,25 +186,25 @@ select option{background:var(--bg-2);color:var(--paper)}
   -webkit-background-clip:text;background-clip:text;color:transparent;
   text-shadow:0 1px 0 rgba(0,0,0,.35);
 }
-.pc-art{width:100%;display:flex;justify-content:center;margin:6px 0 2px}
+.pc-art{width:100%;display:flex;justify-content:center;margin:8px 0 4px}
 .pc-art img{
-  width:min(232px,64vw);height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:14px;
-  -webkit-mask-image:linear-gradient(180deg,#000 74%,rgba(0,0,0,.15) 100%);
-  mask-image:linear-gradient(180deg,#000 74%,rgba(0,0,0,.15) 100%);
+  width:min(230px,62vw);height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:16px;
+  border:1px solid rgba(214,177,106,.18);
+  box-shadow:0 14px 40px -18px rgba(0,0,0,.9), inset 0 0 40px rgba(0,0,0,.5);
 }
 .pc-quote{
-  text-align:center;font-size:13px;line-height:1.72;color:#DAD4C7;
+  text-align:center;font-size:13.5px;line-height:1.72;color:#E2DCCE;
   margin:2px auto 16px;max-width:290px;font-weight:500;
 }
 .pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pc-box{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:9px 9px 10px}
 .pc-box h4{margin:0 0 6px;font-size:10.5px;letter-spacing:.02em;color:var(--gold);font-weight:700}
 .pc-box ul{margin:0;padding:0;list-style:none}
-.pc-box li{font-size:10.8px;line-height:1.6;color:#CFC9BD;position:relative;padding-left:8px;margin-bottom:4px}
+.pc-box li{font-size:11.2px;line-height:1.6;color:#CFC9BD;position:relative;padding-left:8px;margin-bottom:4px}
 .pc-box li::before{content:"·";position:absolute;left:0;color:var(--gold)}
 .pc-box li.sk{color:var(--muted-2)}
 .pc-axis{margin-top:14px}
-.ax-head{display:flex;align-items:flex-end;justify-content:space-between;font-size:9.5px;color:var(--muted-2);letter-spacing:.02em}
+.ax-head{display:flex;align-items:flex-end;justify-content:space-between;font-size:10px;color:var(--muted-2);letter-spacing:.02em}
 .ax-head small{font-size:8.5px;opacity:.75}
 .ax-head em{font-style:normal;font-size:8.5px;color:var(--muted-2);opacity:.8;transform:translateY(-1px)}
 .ax-head2{margin-top:10px}
@@ -223,6 +223,10 @@ select option{background:var(--bg-2);color:var(--paper)}
   display:flex;justify-content:space-between;margin-top:16px;padding-top:11px;
   border-top:1px solid rgba(214,177,106,.14);font-size:8.5px;color:var(--muted-2);letter-spacing:.04em;
 }
+
+/* html2canvas 는 background-clip:text 를 그리지 못한다 — 저장 순간만 단색으로 바꾼다. */
+.pcard.capturing .pc-title{background:none;color:#EBCB8C;-webkit-text-fill-color:#EBCB8C}
+.pcard.capturing .pc-art img{box-shadow:none}
 
 /* ---------- 공유 ---------- */
 .share-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
@@ -392,7 +396,7 @@ table.chart td.rowlab{font-size:9px;color:var(--muted-2);letter-spacing:.04em;ba
     <div class="field">
       <div class="lab">생년월일</div>
       <input type="text" id="fBirth" class="big-input" inputmode="numeric" maxlength="10"
-             placeholder="1997.01.18" aria-describedby="birthEcho">
+             placeholder="1990.01.01" aria-describedby="birthEcho">
       <p class="date-echo" id="birthEcho">&nbsp;</p>
     </div>
 
@@ -2209,32 +2213,17 @@ var JA = (function () {
     while ((m = re.exec(html))) out.push(m[1]);
     return out;
   }
-  function chapterTeaser(body) {
+  function chapterTeaser(body, locked) {
     var ps = paragraphs(body);
     var first = plain(ps[0] || '').trim();
+    var rest = ps.slice(1).map(function (x) { return '<p>' + x + '</p>'; }).join('');
+    if (!locked) return { teaser: '<p>' + esc(first) + '</p>', rest: rest };
     if (first.length > 240) {
       var cut = first.slice(0, 240);
       var dot = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('다. '), cut.lastIndexOf('?'));
       first = (dot > 80 ? cut.slice(0, dot + 1) : cut) + ' …';
     }
-    var rest = ps.slice(1).map(function (x) { return '<p>' + x + '</p>'; }).join('');
     return { teaser: '<p>' + esc(first) + '</p>', rest: rest };
-  }
-  function chapterHtml(c, locked, i) {
-    var t = chapterTeaser(c.body);
-    var html = '<article class="chapter ' + (locked ? 'locked' : 'open') + '" data-no="' + c.no + '">';
-    html += '<span class="ch-kicker">' + esc(c.kicker) + '</span>';
-    html += '<h3 class="ch-title">' + esc(c.title) + '</h3>';
-    html += '<p class="ch-sub">' + esc(c.sub) + '</p>';
-    html += '<div class="ch-body">' + t.teaser;
-    if (locked) {
-      html += '<div class="ch-blur">' + t.rest + '</div>';
-      html += '<button class="lock-btn" data-unlock="1"><span class="lk">🔒</span><span>1,900원 결제 후 전체 보기</span></button>';
-    } else {
-      html += t.rest;
-    }
-    html += '</div></article>';
-    return html;
   }
   function renderChapters(ch1, rest) {
     var box = $('chapterList');
