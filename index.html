@@ -2347,12 +2347,19 @@ var JA = (function () {
       /* html2canvas 는 문서를 windowWidth 폭으로 다시 그린다. 이 값을 지금 화면 폭으로 맞추지 않으면
          카드가 더 넓게 그려진 뒤 잘린다(모바일에서 384 폭이면 오른쪽이 잘림). */
       var vw = Math.ceil(window.innerWidth || document.documentElement.clientWidth || 384);
+      var cw = card.offsetWidth;
       return h2c(card, {
         backgroundColor: '#0B0C10', scale: Math.min(3, (window.devicePixelRatio || 1) * 1.7),
         useCORS: true, logging: false,
         windowWidth: vw, windowHeight: Math.ceil(window.innerHeight || 800),
-        width: card.offsetWidth, height: card.offsetHeight,
-        scrollX: 0, scrollY: -window.scrollY, x: 0, y: 0
+        width: cw, height: card.offsetHeight,
+        onclone: function (doc) {
+          /* 복제본은 문서 폭으로 다시 배치된다. 화면과 같은 폭으로 고정해야 오른쪽이 잘리지 않는다. */
+          var sc = doc.getElementById('screen-result');
+          if (sc) { sc.style.maxWidth = vw + 'px'; sc.style.width = vw + 'px'; }
+          var c2 = doc.getElementById('pcard');
+          if (c2) { c2.style.width = cw + 'px'; c2.style.maxWidth = cw + 'px'; }
+        }
       });
     }).then(function (canvas) {
       card.classList.remove('capturing');
