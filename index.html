@@ -2018,14 +2018,14 @@ var JA = (function () {
       var raw = localStorage.getItem(state.key);
       if (!raw) return null;
       var obj = JSON.parse(raw);
-      if (!obj || obj.v !== 7) return null;
+      if (!obj || obj.v !== 8) return null;
       return obj;
     } catch (e) { return null; }
   }
   function writeCache() {
     try {
       var obj = {
-        v: 7, card: state.card, free: state.free, ch1: state.ch1, rest: state.rest
+        v: 8, card: state.card, free: state.free, ch1: state.ch1, rest: state.rest
       };
       localStorage.setItem(state.key, JSON.stringify(obj));
     } catch (e) { }
