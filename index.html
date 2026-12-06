@@ -2344,9 +2344,15 @@ var JA = (function () {
     var card = $('pcard');
     card.classList.add('capturing');
     return loadHtml2Canvas().then(function (h2c) {
+      /* html2canvas 는 문서를 windowWidth 폭으로 다시 그린다. 이 값을 지금 화면 폭으로 맞추지 않으면
+         카드가 더 넓게 그려진 뒤 잘린다(모바일에서 384 폭이면 오른쪽이 잘림). */
+      var vw = Math.ceil(window.innerWidth || document.documentElement.clientWidth || 384);
       return h2c(card, {
         backgroundColor: '#0B0C10', scale: Math.min(3, (window.devicePixelRatio || 1) * 1.7),
-        useCORS: true, logging: false, width: card.offsetWidth, height: card.offsetHeight
+        useCORS: true, logging: false,
+        windowWidth: vw, windowHeight: Math.ceil(window.innerHeight || 800),
+        width: card.offsetWidth, height: card.offsetHeight,
+        scrollX: 0, scrollY: -window.scrollY, x: 0, y: 0
       });
     }).then(function (canvas) {
       card.classList.remove('capturing');
