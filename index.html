@@ -2023,9 +2023,9 @@ var JA = (function () {
   }
 
   /* ---------------- 요청 ---------------- */
-  function api(path, body) {
+  function api(path, body, timeoutMs) {
     var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 70000);
+    var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, timeoutMs || 75000);
     return fetch(WORKER + path, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
     }).then(function (r) {
@@ -2071,7 +2071,7 @@ var JA = (function () {
     if (state.restStarted) return;
     state.restStarted = true;
     var prev = state.ch1 ? [state.ch1.body] : [];
-    state.restPromise = api('/api/chapters', payload({ mode: 'rest', prev: prev }))
+    state.restPromise = api('/api/chapters', payload({ mode: 'rest', prev: prev }), 170000)
       .then(function (d) {
         state.rest = d.chapters;
         writeCache();
