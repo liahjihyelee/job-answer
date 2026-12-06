@@ -1987,14 +1987,14 @@ var JA = (function () {
       var raw = localStorage.getItem(state.key);
       if (!raw) return null;
       var obj = JSON.parse(raw);
-      if (!obj || obj.v !== 4) return null;
+      if (!obj || obj.v !== 5) return null;
       return obj;
     } catch (e) { return null; }
   }
   function writeCache() {
     try {
       var obj = {
-        v: 4, card: state.card, free: state.free, ch1: state.ch1, rest: state.rest
+        v: 5, card: state.card, free: state.free, ch1: state.ch1, rest: state.rest
       };
       localStorage.setItem(state.key, JSON.stringify(obj));
     } catch (e) { }
